@@ -1572,20 +1572,41 @@ window.__FALLBACK_DATA__ = {
     else $(".vignette", G).before(nb);
   }
   function sprites(){ return $(".sprites", G); }
+  function fadeOutSprite(el){
+    if (!el || el.dataset.exiting) return;
+    el.dataset.exiting = "1";
+    el.style.zIndex = "1";
+    el.classList.remove("enter", "fade", "shake");
+    el.classList.add("exit");
+    clearTimeout(el._exitTimer);
+    el._exitTimer = setTimeout(() => { if (el.dataset.exiting) el.remove(); }, 420);
+  }
+  function fadeOutOthers(sp, keepWho){
+    if (!sp) return;
+    sp.querySelectorAll(".spr").forEach(s => {
+      if (!keepWho || s.dataset.who !== keepWho) fadeOutSprite(s);
+    });
+  }
   function action(st, n){
     const who = n.who; if (!who) return;
     const sp = sprites();
     let el = sp.querySelector('[data-who="' + who + '"]');
     const doit = String(n.do || n.motion || n.action || "enter");
-    if (doit === "exit" || doit === "leave" || doit === "out") { if (el) { el.classList.add("exit"); setTimeout(() => el.remove(), 420); } return; }
-    if (doit === "clear") { sp.innerHTML = ""; return; }
+    if (doit === "exit" || doit === "leave" || doit === "out") { fadeOutSprite(el); return; }
+    if (doit === "clear") { fadeOutOthers(sp, null); return; }
+    // 单人立绘舞台：新角色出场或切换时，自动将上一个角色的立绘平滑淡出移除
+    fadeOutOthers(sp, who);
     if (!el) {
       el = document.createElement("div");
       el.className = "spr"; el.dataset.who = who;
       el.style.backgroundImage = A.css(spriteKey(st, who));
       sp.appendChild(el);
+    } else if (el.dataset.exiting) {
+      delete el.dataset.exiting;
+      clearTimeout(el._exitTimer);
     }
-    el.classList.remove("left", "right", "center", "enter", "fade", "shake", "exit");
+    el.style.zIndex = "2";
+    el.classList.remove("left", "right", "center", "enter", "fade", "shake", "exit", "dim");
     el.classList.add(n.pos || n.position || "center");
     if (n.dim != null) el.classList.toggle("dim", !!n.dim);
     void el.offsetWidth;
@@ -1655,13 +1676,17 @@ window.__FALLBACK_DATA__ = {
         case "SCENE": {
           if (n.bg) bg(n.bg);
           if (n.label) P.label = Core.fill(st, n.label);
-          if (n.clear) sprites().innerHTML = "";
+          if (n.clear) fadeOutOthers(sprites(), null);
           if (n.text) { showText(st, n.who || "narr", n.text, true); return; }
           continue;
         }
         case "ACTION": action(st, n); continue;
         case "SAY": {
-          if (n.who && n.who !== "narr" && n.who !== "pc" && Core.npcDef(n.who) && !sprites().querySelector('[data-who="' + n.who + '"]')) action(st, { who: n.who, do: "enter", pos: n.pos });
+          if (n.who && n.who !== "narr" && n.who !== "pc" && n.who !== "player" && Core.npcDef(n.who)) {
+            const cur = sprites().querySelector('[data-who="' + n.who + '"]:not(.exit)');
+            if (!cur) action(st, { who: n.who, do: "enter", pos: n.pos });
+            else fadeOutOthers(sprites(), n.who);
+          }
           showText(st, n.who || "narr", n.text || "", false); return;
         }
         case "CHOICE": showChoices(st, n); return;
