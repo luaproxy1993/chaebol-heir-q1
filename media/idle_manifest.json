@@ -1,0 +1,233 @@
+{
+  "title": "豪门隐秘子嗣 Q1 idle loops",
+  "scenes": [
+    {
+      "id": "bg_banquet",
+      "file": "bg_banquet.mp4",
+      "type": "video/mp4",
+      "width": 540,
+      "height": 960,
+      "fps": 24,
+      "frames": 113,
+      "duration_s": 4.708,
+      "bytes": 322446,
+      "loop": true,
+      "motion": "吊灯宴会厅：水晶吊灯与烛火轻轻摇曳，暖光在地面闪烁，窗外冷蓝雨痕缓缓滑落"
+    },
+    {
+      "id": "bg_study",
+      "file": "bg_study.mp4",
+      "type": "video/mp4",
+      "width": 540,
+      "height": 960,
+      "fps": 24,
+      "frames": 113,
+      "duration_s": 4.708,
+      "bytes": 312602,
+      "loop": true,
+      "motion": "家主书房：壁炉火焰跳动，暖光与阴影缓缓变化，窗外雨痕滑落，灯下尘埃浮动"
+    },
+    {
+      "id": "bg_boardroom",
+      "file": "bg_boardroom.mp4",
+      "type": "video/mp4",
+      "width": 540,
+      "height": 960,
+      "fps": 24,
+      "frames": 113,
+      "duration_s": 4.708,
+      "bytes": 340041,
+      "loop": true,
+      "motion": "夜间董事会会议室：落地窗外雨痕滑落，远处城市灯光闪烁，大理石地面反光微微荡漾"
+    },
+    {
+      "id": "bg_terrace",
+      "file": "bg_terrace.mp4",
+      "type": "video/mp4",
+      "width": 540,
+      "height": 960,
+      "fps": 24,
+      "frames": 113,
+      "duration_s": 4.708,
+      "bytes": 256258,
+      "loop": true,
+      "motion": "夜间露台：薄雾缓缓飘过，纱帘随夜风轻摆，烛火摇曳，远处城市灯光与星光闪烁"
+    },
+    {
+      "id": "bg_rain_street",
+      "file": "bg_rain_street.mp4",
+      "type": "video/mp4",
+      "width": 540,
+      "height": 960,
+      "fps": 24,
+      "frames": 113,
+      "duration_s": 4.708,
+      "bytes": 167661,
+      "loop": true,
+      "motion": "雨夜街道：雨丝穿过灯光落下，湿石板路上的灯光倒影荡漾，雨滴从边缘滴落"
+    },
+    {
+      "id": "bg_gallery",
+      "file": "bg_gallery.mp4",
+      "type": "video/mp4",
+      "width": 540,
+      "height": 960,
+      "fps": 24,
+      "frames": 113,
+      "duration_s": 4.708,
+      "bytes": 171602,
+      "loop": true,
+      "motion": "豪宅画廊长廊：桌上烛火摇曳，壁灯微微闪烁，画作上光影轻移，光束中尘埃浮动"
+    }
+  ],
+  "characters": [
+    {
+      "id": "char_madam",
+      "character_id": "madam",
+      "name": "顾明瑛",
+      "role": "正室夫人",
+      "file": "char_madam.webp",
+      "type": "image/webp",
+      "animated": true,
+      "transparent": true,
+      "width": 480,
+      "height": 854,
+      "fps": 15,
+      "frames": 71,
+      "duration_s": 4.732,
+      "bytes": 2722968,
+      "loop": true,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "personality_action": "缓缓抬起下巴，冷冷地侧目打量并缓慢眨眼；一只手优雅地抬向珍珠耳环又放下"
+    },
+    {
+      "id": "char_father",
+      "character_id": "father",
+      "name": "沈伯钧",
+      "role": "父亲 / 家主",
+      "file": "char_father.webp",
+      "type": "image/webp",
+      "animated": true,
+      "transparent": true,
+      "width": 480,
+      "height": 854,
+      "fps": 15,
+      "frames": 71,
+      "duration_s": 4.732,
+      "bytes": 2192186,
+      "loop": true,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "personality_action": "带着沉静的威严微微偏头，眯眼像在掂量对方，缓慢眨眼；搭在腰间的手指轻点一下、整理袖口"
+    },
+    {
+      "id": "char_heir_m",
+      "character_id": "heir_m",
+      "name": "沈知行",
+      "role": "嫡长兄（继承人）",
+      "file": "char_heir_m.webp",
+      "type": "image/webp",
+      "animated": true,
+      "transparent": true,
+      "width": 480,
+      "height": 854,
+      "fps": 15,
+      "frames": 71,
+      "duration_s": 4.732,
+      "bytes": 2051612,
+      "loop": true,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "personality_action": "露出带嘲讽的一侧坏笑，目光斜瞥后重新锁定前方；一只手从裤袋抽出整理西装翻领再放回"
+    },
+    {
+      "id": "char_heir_f",
+      "character_id": "heir_f",
+      "name": "沈清晏",
+      "role": "嫡姐（掌集团投资部）",
+      "file": "char_heir_f.webp",
+      "type": "image/webp",
+      "animated": true,
+      "transparent": true,
+      "width": 480,
+      "height": 854,
+      "fps": 15,
+      "frames": 71,
+      "duration_s": 4.732,
+      "bytes": 2412860,
+      "loop": true,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "personality_action": "双臂抱胸，微微侧肩、轻轻歪头，垂下眼睫再抬起，投来锐利而了然的目光，嘴角勾起若有深意的浅笑；长发轻摆"
+    },
+    {
+      "id": "char_uncle",
+      "character_id": "uncle",
+      "name": "沈仲衡",
+      "role": "旁系叔父（董事）",
+      "file": "char_uncle.webp",
+      "type": "image/webp",
+      "animated": true,
+      "transparent": true,
+      "width": 480,
+      "height": 854,
+      "fps": 15,
+      "frames": 71,
+      "duration_s": 4.732,
+      "bytes": 2576158,
+      "loop": true,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "personality_action": "若有所思地轻轻点头，眼角细纹随一丝精明的笑意展开；交握的手指像转动戒指般慢慢摩挲，然后停住"
+    },
+    {
+      "id": "char_rival",
+      "character_id": "rival",
+      "name": "陆景深",
+      "role": "商界对手 / 联姻对象家族代表",
+      "file": "char_rival.webp",
+      "type": "image/webp",
+      "animated": true,
+      "transparent": true,
+      "width": 480,
+      "height": 854,
+      "fps": 15,
+      "frames": 71,
+      "duration_s": 4.732,
+      "bytes": 2377840,
+      "loop": true,
+      "corner_alpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "personality_action": "微微歪头，饶有兴致地斜睨一眼，露出从容玩味的笑；外套领口与散落的银发像被夜风吹动般轻晃"
+    }
+  ],
+  "pipeline": {
+    "characters": "PixVerse v6 transition (first=last frame, #1F242D slate backdrop) -> BiRefNet general-lite matting at 480x854 -> #1F242D unmix on semi-transparent pixels -> temporal alpha/edge smoothing -> 5-frame loop crossfade (76->71 frames) -> animated WebP (libwebp, q~76, 15fps, infinite loop)",
+    "scenes": "PixVerse v6 transition -> 8-frame loop crossfade (121->113 frames) -> H.264 540x960 24fps CRF 24, no audio"
+  }
+}

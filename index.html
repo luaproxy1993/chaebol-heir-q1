@@ -262,6 +262,88 @@ img{-webkit-user-drag:none;user-select:none}
 .chapter p{color:var(--ivory-dim);font-family:var(--serif);letter-spacing:.1em}
 @media (prefers-reduced-motion:reduce){#game *{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
+</style><style>
+/* css/radio.css */
+/* 氛围电台与画面设置：右侧电台按钮、演出工具栏里的电台按钮、底部抽屉 */
+#bgm-fab{position:absolute;right:10px;bottom:calc(168px + var(--sab));z-index:60;min-width:52px;min-height:46px;padding:4px 6px;border-radius:12px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;letter-spacing:.06em;
+  border:1px solid rgba(201,164,92,.5);background:rgba(7,11,22,.74);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--ivory);
+  box-shadow:0 6px 18px rgba(0,0,0,.35);transition:top .25s ease,opacity .25s ease}
+#bgm-fab.in-guide{top:calc(58px + var(--sat));bottom:auto;z-index:60}
+#bgm-fab .lbl{line-height:1}
+#bgm-fab.playing,#game .vtools .vt-bgm.playing{border-color:var(--gold-hi);color:var(--gold-hi);background:linear-gradient(180deg,rgba(217,164,65,.38),rgba(7,11,22,.78))}
+#game .vtools .vt-bgm{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.1}
+
+.eq{display:inline-flex;align-items:flex-end;gap:2px;height:12px}
+.eq i{display:block;width:2.5px;height:4px;border-radius:1px;background:currentColor;opacity:.75}
+.playing .eq i,.live .eq i,.st-playing .eq i{animation:eqb 1s ease-in-out infinite;opacity:1}
+.playing .eq i:nth-child(2),.live .eq i:nth-child(2),.st-playing .eq i:nth-child(2){animation-delay:.2s}
+.playing .eq i:nth-child(3),.live .eq i:nth-child(3),.st-playing .eq i:nth-child(3){animation-delay:.45s}
+.playing .eq i:nth-child(4),.live .eq i:nth-child(4),.st-playing .eq i:nth-child(4){animation-delay:.1s}
+.buffering .eq i{animation:eqp 1.2s ease-in-out infinite}
+@keyframes eqb{0%,100%{height:3px}50%{height:12px}}
+@keyframes eqp{50%{opacity:.3}}
+
+#bgm-drawer{position:absolute;inset:0;z-index:80;background:rgba(3,5,10,.58);display:flex;align-items:flex-end;animation:fadein .2s ease both}
+#bgm-drawer .sheet{position:relative;width:100%;max-height:86%;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  padding:10px 16px calc(18px + var(--sab));border-radius:24px 24px 0 0;
+  background:linear-gradient(180deg,rgba(20,32,63,.97),rgba(8,12,26,.98));border-top:1px solid rgba(201,164,92,.6);
+  box-shadow:0 -18px 50px rgba(0,0,0,.55);color:var(--ivory);animation:bgmUp .28s cubic-bezier(.2,.8,.2,1) both}
+@keyframes bgmUp{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+#bgm-drawer .grab{width:42px;height:4px;border-radius:3px;background:rgba(239,230,214,.28);margin:0 auto 8px}
+#bgm-drawer .dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+#bgm-drawer .dh small{font-size:10px;letter-spacing:.28em;color:var(--gold)}
+#bgm-drawer .dh h3{margin:2px 0 0;font-family:var(--serif);font-size:19px;letter-spacing:.12em;color:var(--gold-hi)}
+#bgm-drawer .x{width:40px;height:40px;border-radius:50%;border:1px solid rgba(201,164,92,.4);color:var(--ivory-dim);font-size:16px}
+#bgm-drawer .now{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;background:rgba(7,11,22,.55);border:1px solid rgba(201,164,92,.28)}
+#bgm-drawer .pp{flex:none;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(180deg,#E2B65F,#9C7432);color:#1a1206;box-shadow:0 4px 14px rgba(217,164,65,.35)}
+#bgm-drawer .pp svg{width:24px;height:24px;fill:currentColor}
+#bgm-drawer .meta{display:flex;flex-direction:column;gap:4px;min-width:0}
+#bgm-drawer .meta b{font-family:var(--serif);font-size:16px;letter-spacing:.08em}
+#bgm-drawer .badge{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid rgba(201,164,92,.4);color:var(--ivory-dim)}
+#bgm-drawer .badge.st-playing{color:var(--gold-hi);border-color:var(--gold-hi)}
+#bgm-drawer .badge.st-failed{color:#F0B7A4;border-color:rgba(224,138,138,.6)}
+#bgm-drawer .badge .eq{height:9px}
+#bgm-drawer .badge .eq i{height:3px}
+#bgm-drawer .meta em{font-style:normal;font-size:12px;color:#F0B7A4}
+#bgm-drawer .fallback{margin-top:8px;width:100%;min-height:42px;border-radius:12px;border:1px solid rgba(201,164,92,.5);color:var(--gold-hi)}
+#bgm-drawer .vol{display:flex;align-items:center;gap:10px;margin:12px 2px 4px;font-size:13px;color:var(--ivory-dim)}
+#bgm-drawer .vol input{flex:1;accent-color:var(--gold2);height:32px}
+#bgm-drawer .vol b{min-width:42px;text-align:right;color:var(--gold-hi);font-weight:500}
+#bgm-drawer .sec{margin:12px 2px 6px;font-size:12px;letter-spacing:.2em;color:var(--gold)}
+#bgm-drawer .stations{display:flex;flex-direction:column;gap:8px}
+#bgm-drawer .stn{position:relative;display:flex;gap:10px;align-items:flex-start;text-align:left;padding:10px 12px;border-radius:14px;
+  border:1px solid rgba(201,164,92,.24);background:rgba(7,11,22,.5);min-height:64px}
+#bgm-drawer .stn.sel{border-color:var(--gold-hi);background:linear-gradient(180deg,rgba(217,164,65,.16),rgba(7,11,22,.6));box-shadow:inset 0 0 0 1px rgba(241,216,154,.25)}
+#bgm-drawer .stn .ic{flex:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold);background:rgba(201,164,92,.12);margin-top:2px}
+#bgm-drawer .stn .ic svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6}
+#bgm-drawer .stn.live .ic{color:var(--gold-hi)}
+#bgm-drawer .stn .tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+#bgm-drawer .stn b{font-size:15px;letter-spacing:.06em}
+#bgm-drawer .stn small{font-size:12px;color:var(--ivory-dim);line-height:1.45}
+#bgm-drawer .stn small.sc{color:rgba(241,216,154,.78)}
+#bgm-drawer .stn i{font-style:normal;font-size:10.5px;color:var(--muted);letter-spacing:.04em}
+#bgm-drawer .tick{position:absolute;right:10px;top:9px;font-size:11px;color:var(--gold-hi);border:1px solid rgba(241,216,154,.5);border-radius:999px;padding:0 7px}
+#bgm-drawer .sw{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:14px;border:1px solid rgba(201,164,92,.24);background:rgba(7,11,22,.5)}
+#bgm-drawer .sw span{display:flex;flex-direction:column;gap:2px}
+#bgm-drawer .sw b{font-size:15px}
+#bgm-drawer .sw small{font-size:12px;color:var(--ivory-dim)}
+#bgm-drawer .sw input{position:absolute;opacity:0;width:1px;height:1px}
+#bgm-drawer .sw i{flex:none;position:relative;width:50px;height:28px;border-radius:999px;background:rgba(239,230,214,.18);transition:background .2s}
+#bgm-drawer .sw i::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--ivory);transition:transform .2s}
+#bgm-drawer .sw input:checked + i{background:linear-gradient(180deg,#E2B65F,#9C7432)}
+#bgm-drawer .sw input:checked + i::after{transform:translateX(22px)}
+#bgm-drawer .credit{margin:12px 2px 0;font-size:11px;line-height:1.6;color:var(--muted)}
+
+/* 动态循环：场景背景视频叠在静态 WebP 之上，就绪后淡入 */
+#game .bg video.bg-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:0;transition:opacity .5s ease;pointer-events:none;background:transparent}
+#game .bg video.bg-video.on{opacity:1}
+/* 动态循环：角色动画 WebP 叠在静态立绘之上，尺寸与 background-size:contain / bottom center 完全一致 */
+.spr img.spr-idle{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:bottom center;opacity:0;transition:opacity .35s ease;pointer-events:none}
+.spr img.spr-idle.on{opacity:1}
+@media (prefers-reduced-motion:reduce){#bgm-fab,#bgm-drawer *{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
 </style></head>
 <body>
 <div id="desk">
@@ -1005,7 +1087,14 @@ window.__FALLBACK_DATA__ = {
     const k = npcOrPc;
     return direct("face_" + k) || direct("avatar_" + k) || direct(k) || direct("portrait_" + k) || url(k);
   }
-  window.Assets = { url, css, has, face, samples: S, map: A };
+  // 返回实际命中的资产键（别名解析后），用于匹配 media/ 下的动态循环文件名
+  function resolved(key){
+    if (!key) key = "cover";
+    if (A[key]) return key;
+    for (const a of (alias[key] || [])) if (A[a]) return a;
+    return key;
+  }
+  window.Assets = { url, css, has, face, resolved, samples: S, map: A };
 })();
 
 </script>
@@ -1473,6 +1562,441 @@ window.__FALLBACK_DATA__ = {
 
 </script>
 <script>
+/* js/radio.js */
+/* 氛围电台与画面设置
+   - 精选 SomaFM 开源/免费网络电台（HTTPS 直播流）+ 内置 Web Audio 合成氛围音轨（零网络依赖，离线可用）
+   - 「动态立绘与场景循环」开关（默认开启，localStorage 持久化）
+   - 遵守移动端自动播放规则：只在用户点击回调里开始播放；电台、音量、开关均写入 localStorage */
+(function(){
+  const LS = {
+    get(k, d){ try { const v = localStorage.getItem(k); return v == null ? d : v; } catch (e) { return d; } },
+    set(k, v){ try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+  const K_STATION = "chaebol_bgm_station", K_VOL = "chaebol_bgm_volume", K_IDLE = "chaebol_idle_loops";
+
+  const STATIONS = [
+    { id: "builtin", name: "内置 · 暗夜大提琴雨声", mood: "低回的弦乐长音与窗外细雨，不联网也能播放", scene: "深夜书房 / 雨夜街头", credit: "内置合成音轨 · 无需网络", builtin: true },
+    { id: "darkzone", name: "暗域低吟", mood: "阴郁的暗黑氛围，悬念在底下慢慢收紧", scene: "商战暗流 / 深夜书房", credit: "SomaFM · The Dark Zone",
+      urls: ["https://ice1.somafm.com/darkzone-128-mp3", "https://ice2.somafm.com/darkzone-128-mp3"] },
+    { id: "dronezone", name: "深渊长音", mood: "缓慢铺开的无人机氛围，压得人喘不过气的静", scene: "董事局对峙 / 家族暗斗", credit: "SomaFM · Drone Zone",
+      urls: ["https://ice1.somafm.com/dronezone-128-mp3", "https://ice2.somafm.com/dronezone-128-mp3"] },
+    { id: "secretagent", name: "午夜密探", mood: "冷调爵士与慵懒节拍，像一场不动声色的试探", scene: "情报交易 / 私下会面", credit: "SomaFM · Secret Agent",
+      urls: ["https://ice1.somafm.com/secretagent-128-mp3", "https://ice2.somafm.com/secretagent-128-mp3"] },
+    { id: "illstreet", name: "旧式酒廊", mood: "复古沙龙小调，吊灯底下的香槟与寒暄", scene: "宅邸晚宴 / 认亲宴", credit: "SomaFM · Illinois Street Lounge",
+      urls: ["https://ice1.somafm.com/illstreet-128-mp3", "https://ice2.somafm.com/illstreet-128-mp3"] },
+    { id: "deepspaceone", name: "深空独白", mood: "辽远空灵的电子氛围，适合一个人想事情", scene: "露台夜谈 / 结局回望", credit: "SomaFM · Deep Space One",
+      urls: ["https://ice1.somafm.com/deepspaceone-128-mp3", "https://ice2.somafm.com/deepspaceone-128-mp3"] }
+  ];
+  const byId = id => STATIONS.find(s => s.id === id) || STATIONS[0];
+
+  let stationId = LS.get(K_STATION, "darkzone");
+  if (!STATIONS.some(s => s.id === stationId)) stationId = "darkzone";
+  let volume = Math.max(0, Math.min(1, parseFloat(LS.get(K_VOL, "0.6")) || 0));
+  if (LS.get(K_VOL, null) === "0") volume = 0;
+  // status: off | buffering | playing | paused | failed
+  let status = "off", statusNote = "", playingId = null, wantPlay = false;
+  let audio = null, urlIdx = 0, bufTimer = null, token = 0;
+  const listeners = [];
+
+  const reduced = () => { try { return matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } };
+  function idleEnabled(){ return LS.get(K_IDLE, "1") !== "0"; }
+  function emit(){ listeners.forEach(f => { try { f(); } catch (e) {} }); render(); }
+
+  /* ---------- 内置合成音轨 ---------- */
+  const Synth = (function(){
+    let ctx = null, master = null, nodes = [], noiseBuf = null, running = false, fadeT = null;
+    function ensure(){
+      if (ctx) return ctx;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      ctx = new AC();
+      master = ctx.createGain(); master.gain.value = 0;
+      master.connect(ctx.destination);
+      return ctx;
+    }
+    function noise(){
+      if (noiseBuf) return noiseBuf;
+      const len = ctx.sampleRate * 4;
+      noiseBuf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const d = noiseBuf.getChannelData(0);
+      let last = 0;
+      for (let i = 0; i < len; i++) { const w = Math.random() * 2 - 1; last = (last + 0.02 * w) / 1.02; d[i] = w * 0.55 + last * 2.2; }
+      return noiseBuf;
+    }
+    function build(){
+      const t = ctx.currentTime;
+      const bus = ctx.createGain(); bus.gain.value = 1; bus.connect(master); nodes.push(bus);
+      // 大提琴质感：锯齿波 + 低通，缓慢的和弦进行（D 小调色彩：Dm – B♭ – Gm – A）
+      const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 620; lp.Q.value = 0.8;
+      const body = ctx.createBiquadFilter(); body.type = "peaking"; body.frequency.value = 240; body.gain.value = 5; body.Q.value = 1.1;
+      lp.connect(body); body.connect(bus);
+      const lfo = ctx.createOscillator(); lfo.frequency.value = 0.045;
+      const lfoG = ctx.createGain(); lfoG.gain.value = 220; lfo.connect(lfoG); lfoG.connect(lp.frequency); lfo.start(); nodes.push(lfo);
+      const chords = [
+        [73.42, 110.00, 146.83, 174.61],
+        [58.27, 116.54, 146.83, 174.61],
+        [49.00, 98.00, 146.83, 174.61],
+        [55.00, 110.00, 138.59, 164.81]
+      ];
+      const voices = [];
+      for (let v = 0; v < 4; v++) {
+        const g = ctx.createGain(); g.gain.value = v === 0 ? 0.16 : 0.11;
+        const o = ctx.createOscillator(); o.type = v === 0 ? "triangle" : "sawtooth";
+        o.frequency.value = chords[0][v]; o.detune.value = (v - 1.5) * 4;
+        const o2 = ctx.createOscillator(); o2.type = "sawtooth"; o2.frequency.value = chords[0][v]; o2.detune.value = 7 - v * 3;
+        const g2 = ctx.createGain(); g2.gain.value = 0.5;
+        o.connect(g); o2.connect(g2); g2.connect(g); g.connect(lp);
+        // 缓慢的弓弦起伏
+        const vib = ctx.createOscillator(); vib.frequency.value = 4.6 + v * 0.3;
+        const vibG = ctx.createGain(); vibG.gain.value = 3.2; vib.connect(vibG); vibG.connect(o.detune); vib.start();
+        o.start(); o2.start();
+        nodes.push(o, o2, vib, g, g2);
+        voices.push(o, o2);
+      }
+      let ci = 0;
+      const chordTimer = setInterval(() => {
+        if (!running) return;
+        ci = (ci + 1) % chords.length;
+        const now = ctx.currentTime;
+        voices.forEach((o, k) => { const v = k % 4; o.frequency.setTargetAtTime(chords[ci][v], now, 2.4); });
+      }, 14000);
+      nodes.push({ stop(){ clearInterval(chordTimer); } });
+      // 雨声：循环噪声 → 带通 + 高通，轻微起伏
+      const src = ctx.createBufferSource(); src.buffer = noise(); src.loop = true;
+      const hp = ctx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 900;
+      const bp = ctx.createBiquadFilter(); bp.type = "lowpass"; bp.frequency.value = 5200;
+      const rg = ctx.createGain(); rg.gain.value = 0.16;
+      const swell = ctx.createOscillator(); swell.frequency.value = 0.07;
+      const swellG = ctx.createGain(); swellG.gain.value = 0.05; swell.connect(swellG); swellG.connect(rg.gain); swell.start();
+      src.connect(hp); hp.connect(bp); bp.connect(rg); rg.connect(bus); src.start();
+      nodes.push(src, hp, bp, rg, swell, swellG, lp, body, bus);
+      // 零星雨滴
+      const dropTimer = setInterval(() => {
+        if (!running || Math.random() < 0.35) return;
+        const now = ctx.currentTime;
+        const d = ctx.createOscillator(); d.type = "sine"; d.frequency.value = 1800 + Math.random() * 2600;
+        const dg = ctx.createGain(); dg.gain.setValueAtTime(0.0001, now);
+        dg.gain.exponentialRampToValueAtTime(0.035, now + 0.004); dg.gain.exponentialRampToValueAtTime(0.0001, now + 0.09);
+        const pan = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+        d.connect(dg); if (pan) { pan.pan.value = Math.random() * 1.6 - 0.8; dg.connect(pan); pan.connect(bus); } else dg.connect(bus);
+        d.start(now); d.stop(now + 0.12);
+      }, 260);
+      nodes.push({ stop(){ clearInterval(dropTimer); } });
+      master.gain.cancelScheduledValues(t);
+    }
+    function start(vol){
+      if (!ensure()) return Promise.reject(new Error("no webaudio"));
+      const go = () => {
+        if (running) { setVol(vol, 0.4); return; }
+        running = true; build();
+        const t = ctx.currentTime;
+        master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(0.0001, t);
+        master.gain.linearRampToValueAtTime(vol, t + 1.6);
+      };
+      if (ctx.state === "suspended") return ctx.resume().then(go);
+      go(); return Promise.resolve();
+    }
+    function setVol(vol, ramp){
+      if (!ctx || !running) return;
+      const t = ctx.currentTime;
+      master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(vol, t, (ramp || 0.08));
+    }
+    function stop(){
+      if (!ctx || !running) return;
+      running = false;
+      const t = ctx.currentTime;
+      master.gain.cancelScheduledValues(t); master.gain.setTargetAtTime(0, t, 0.25);
+      const old = nodes; nodes = [];
+      clearTimeout(fadeT);
+      fadeT = setTimeout(() => { old.forEach(n => { try { n.stop && n.stop(); } catch (e) {} try { n.disconnect && n.disconnect(); } catch (e) {} }); }, 1200);
+    }
+    function prime(){ const c = ensure(); if (c && c.state === "suspended") c.resume().catch(() => {}); }
+    return { start, stop, setVol, prime, isRunning: () => running, state: () => ctx ? ctx.state : "none" };
+  })();
+
+  /* ---------- 网络电台 ----------
+     SomaFM 对带有第三方网站 Referer（例如 luaproxy1993.github.io）的请求返回 403，而 <audio src> 无法设置 no-referrer，
+     因此优先用 fetch(referrerPolicy: "no-referrer") 拉流，再通过 MediaSource 喂给 <audio>；
+     不支持 MediaSource 或 fetch 被 CORS 拦截时，退回直接设置 audio.src。 */
+  const MSE_OK = (() => { try { return typeof MediaSource !== "undefined" && MediaSource.isTypeSupported("audio/mpeg"); } catch (e) { return false; } })();
+  let abortCtl = null, objUrl = null, mseMode = false;
+  function ensureAudio(){
+    if (audio) return audio;
+    audio = new Audio();
+    audio.preload = "none";
+    audio.setAttribute("playsinline", "");
+    audio.addEventListener("playing", () => { if (playingId && playingId !== "builtin" && wantPlay) { clearTimeout(bufTimer); setStatus("playing"); } });
+    audio.addEventListener("waiting", () => { if (wantPlay && playingId && playingId !== "builtin" && status === "playing") setStatus("buffering"); });
+    audio.addEventListener("error", () => { if (wantPlay && playingId && playingId !== "builtin" && audio.getAttribute("src")) streamFailed(token); });
+    return audio;
+  }
+  function setStatus(s, note){ status = s; statusNote = note || ""; emit(); }
+
+  function stopStream(){
+    clearTimeout(bufTimer);
+    if (abortCtl) { try { abortCtl.abort(); } catch (e) {} abortCtl = null; }
+    if (audio) { try { audio.pause(); } catch (e) {} try { audio.removeAttribute("src"); audio.load(); } catch (e) {} }
+    if (objUrl) { try { URL.revokeObjectURL(objUrl); } catch (e) {} objUrl = null; }
+    mseMode = false;
+  }
+  function streamFailed(tk){
+    if (tk !== token || !wantPlay) return;
+    const st = byId(playingId);
+    urlIdx++;
+    if (st.urls && urlIdx < st.urls.length) { openStream(st, tk); return; }
+    // 全部镜像失败：给出提示，并自动切到内置音轨，保证始终有氛围音乐
+    stopStream();
+    playingId = "builtin";
+    Synth.start(volume).then(() => {
+      if (tk !== token) return;
+      setStatus("failed", "「" + st.name + "」连接失败，已切换到内置音轨");
+    }).catch(() => setStatus("failed", "「" + st.name + "」连接失败，请换一个电台"));
+  }
+  function armBufferTimeout(tk){
+    clearTimeout(bufTimer);
+    bufTimer = setTimeout(() => { if (tk === token && wantPlay && status === "buffering") streamFailed(tk); }, 15000);
+  }
+  function tryPlay(a, tk){
+    let p;
+    try { p = a.play(); } catch (e) { p = Promise.reject(e); }
+    if (p && p.then) p.then(() => {}, err => {
+      if (tk !== token) return;
+      if (err && err.name === "NotAllowedError") { wantPlay = false; setStatus("paused", "浏览器拦截了自动播放，请再点一次播放"); return; }
+      if (err && err.name === "AbortError") return;
+      streamFailed(tk);
+    });
+  }
+  function directStream(a, url, tk){
+    mseMode = false;
+    a.src = url;
+    tryPlay(a, tk);
+  }
+  async function mseStream(a, url, tk){
+    const ctl = new AbortController(); abortCtl = ctl;
+    let resp;
+    try {
+      resp = await fetch(url, { referrerPolicy: "no-referrer", signal: ctl.signal, cache: "no-store" });
+    } catch (e) {
+      if (ctl.signal.aborted || tk !== token) return;
+      // fetch 失败（网络错误或 CORS）：退回直接播放
+      directStream(a, url, tk); return;
+    }
+    if (tk !== token) { try { resp.body && resp.body.cancel(); } catch (e) {} return; }
+    if (!resp.ok || !resp.body) { streamFailed(tk); return; }
+    const ms = new MediaSource();
+    objUrl = URL.createObjectURL(ms);
+    mseMode = true;
+    a.src = objUrl;
+    tryPlay(a, tk);
+    await new Promise(res => ms.addEventListener("sourceopen", res, { once: true }));
+    if (tk !== token) return;
+    let sb;
+    try { sb = ms.addSourceBuffer("audio/mpeg"); } catch (e) { directStream(a, url, tk); return; }
+    const reader = resp.body.getReader();
+    let pending = [];
+    const waitUpdate = () => sb.updating ? new Promise(res => sb.addEventListener("updateend", res, { once: true })) : Promise.resolve();
+    try {
+      while (tk === token) {
+        const { value, done } = await reader.read();
+        if (tk !== token) return;
+        if (done) { streamFailed(tk); return; } // 直播流被服务器断开：换镜像或回退
+        pending.push(value);
+        let size = pending.reduce((s, c) => s + c.length, 0);
+        if (size < 8192) continue;
+        const chunk = new Uint8Array(size); let off = 0;
+        for (const c of pending) { chunk.set(c, off); off += c.length; }
+        pending = [];
+        await waitUpdate();
+        if (tk !== token) return;
+        // 控制缓冲长度，避免长时间播放占用过多内存
+        try {
+          if (a.buffered.length && a.currentTime - a.buffered.start(0) > 60) {
+            sb.remove(a.buffered.start(0), a.currentTime - 30);
+            await waitUpdate();
+          }
+        } catch (e) {}
+        try { sb.appendBuffer(chunk); await waitUpdate(); }
+        catch (e) {
+          if (e && e.name === "QuotaExceededError") { try { sb.remove(0, Math.max(0, a.currentTime - 10)); await waitUpdate(); sb.appendBuffer(chunk); await waitUpdate(); } catch (e2) { streamFailed(tk); return; } }
+          else { streamFailed(tk); return; }
+        }
+      }
+    } catch (e) {
+      if (tk === token && !(ctl.signal.aborted)) streamFailed(tk);
+    }
+  }
+  function openStream(st, tk){
+    const a = ensureAudio();
+    a.volume = volume;
+    setStatus("buffering");
+    armBufferTimeout(tk);
+    const url = st.urls[urlIdx];
+    if (MSE_OK && typeof fetch === "function") mseStream(a, url, tk).catch(() => { if (tk === token) streamFailed(tk); });
+    else directStream(a, url, tk);
+  }
+
+  function play(id){
+    const st = byId(id || stationId);
+    stationId = st.id; LS.set(K_STATION, stationId);
+    token++; const tk = token;
+    wantPlay = true;
+    stopStream(); Synth.stop();
+    playingId = st.id;
+    if (st.builtin) {
+      setStatus("buffering");
+      Synth.start(volume).then(() => { if (tk === token) setStatus("playing"); }).catch(() => { if (tk === token) setStatus("failed", "当前浏览器不支持内置音轨"); });
+    } else {
+      urlIdx = 0;
+      openStream(st, tk);
+    }
+  }
+  function pause(){
+    token++; wantPlay = false;
+    stopStream(); Synth.stop();
+    setStatus("paused");
+  }
+  function toggle(){ if (wantPlay && status !== "failed") pause(); else if (status === "failed" && playingId === "builtin" && Synth.isRunning()) pause(); else play(stationId); }
+  function selectStation(id){
+    // 在点击回调中调用：直接开始播放所选电台
+    play(id);
+  }
+  function setVolume(v){
+    volume = Math.max(0, Math.min(1, v));
+    LS.set(K_VOL, String(volume));
+    if (audio) audio.volume = volume;
+    Synth.setVol(volume);
+    render();
+  }
+  function setIdle(on){
+    LS.set(K_IDLE, on ? "1" : "0");
+    window.dispatchEvent(new CustomEvent("idleloops:change", { detail: { enabled: !!on } }));
+    render();
+  }
+
+  /* ---------- UI ---------- */
+  const EQ = '<span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>';
+  let fab = null, drawer = null, vtBtn = null, stage = null;
+  const STATUS_TEXT = { off: "未开启", buffering: "缓冲中…", playing: "正在播放", paused: "已暂停", failed: "连接失败，已提供内置音轨" };
+
+  function isPlayingNow(){ return status === "playing" || (status === "failed" && Synth.isRunning()); }
+
+  function mountUI(){
+    stage = document.getElementById("stage");
+    if (!stage || fab) return;
+    fab = document.createElement("button");
+    fab.id = "bgm-fab"; fab.type = "button";
+    fab.setAttribute("aria-label", "电台 / BGM");
+    fab.innerHTML = EQ + '<span class="lbl">电台</span>';
+    stage.appendChild(fab);
+    fab.addEventListener("click", e => { e.stopPropagation(); openDrawer(); });
+
+    drawer = document.createElement("div");
+    drawer.id = "bgm-drawer"; drawer.hidden = true;
+    drawer.setAttribute("role", "dialog"); drawer.setAttribute("aria-label", "氛围电台与画面设置");
+    stage.appendChild(drawer);
+    drawer.addEventListener("click", onDrawerClick);
+    drawer.addEventListener("input", e => {
+      if (e.target.matches("[data-bgm-vol]")) setVolume(+e.target.value / 100);
+    });
+    drawer.addEventListener("change", e => {
+      if (e.target.matches("[data-idle-toggle]")) setIdle(e.target.checked);
+    });
+    // 演出工具栏（自动 / 快进 / 回看）出现时，把「电台」按钮并入右侧按钮列
+    const game = document.getElementById("game");
+    const sync = () => syncVtools();
+    new MutationObserver(sync).observe(game, { childList: true, subtree: false });
+    new MutationObserver(sync).observe(stage, { childList: true });
+    window.addEventListener("resize", positionFab);
+    sync();
+    render();
+  }
+
+  function syncVtools(){
+    const vt = document.querySelector("#game .vtools");
+    if (vt && !vt.querySelector(".vt-bgm")) {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "vt-bgm"; b.dataset.bgmOpen = "1";
+      b.innerHTML = EQ + '<span>电台</span>';
+      b.addEventListener("click", e => { e.stopPropagation(); openDrawer(); });
+      vt.appendChild(b);
+    }
+    vtBtn = vt ? vt.querySelector(".vt-bgm") : null;
+    positionFab();
+    paintButtons();
+  }
+  function positionFab(){
+    if (!fab) return;
+    const guideOn = !!document.getElementById("guide");
+    fab.classList.toggle("in-guide", guideOn);
+    fab.hidden = !!vtBtn && !guideOn;
+  }
+
+  function openDrawer(){ if (!drawer) return; drawer.hidden = false; render(true); }
+  function closeDrawer(){ if (drawer) drawer.hidden = true; }
+
+  function onDrawerClick(e){
+    if (e.target === drawer || e.target.closest("[data-bgm-close]")) { closeDrawer(); return; }
+    if (e.target.closest("[data-bgm-toggle]")) { toggle(); return; }
+    const s = e.target.closest("[data-station]");
+    if (s) { selectStation(s.dataset.station); return; }
+    const fb = e.target.closest("[data-bgm-fallback]");
+    if (fb) { selectStation("builtin"); return; }
+  }
+
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+
+  function paintButtons(){
+    const on = isPlayingNow();
+    [fab, vtBtn].forEach(b => { if (b) { b.classList.toggle("playing", on); b.classList.toggle("buffering", status === "buffering"); } });
+  }
+
+  function render(rebuild){
+    paintButtons();
+    if (!drawer || drawer.hidden) return;
+    const active = playingId || stationId;
+    const playing = isPlayingNow();
+    const stText = STATUS_TEXT[status] || "";
+    const cur = byId(active);
+    drawer.innerHTML = '<div class="sheet">' +
+      '<div class="grab"></div>' +
+      '<div class="dh"><div><small>AMBIENT RADIO</small><h3>氛围电台与画面设置</h3></div><button class="x" data-bgm-close aria-label="关闭">✕</button></div>' +
+      '<div class="now">' +
+        '<button class="pp' + (playing ? " on" : "") + '" data-bgm-toggle aria-label="' + (playing || status === "buffering" ? "暂停" : "播放") + '">' + (playing || status === "buffering" ? '<svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>') + '</button>' +
+        '<div class="meta"><b>' + esc(cur.name) + '</b><span class="badge st-' + status + '">' + EQ + esc(stText) + '</span>' + (statusNote ? '<em>' + esc(statusNote) + '</em>' : '') + '</div>' +
+      '</div>' +
+      (status === "failed" && playingId !== "builtin" ? '<button class="fallback" data-bgm-fallback>改听内置 · 暗夜大提琴雨声</button>' : '') +
+      '<label class="vol"><span>音量</span><input type="range" min="0" max="100" step="1" value="' + Math.round(volume * 100) + '" data-bgm-vol aria-label="音量"><b>' + Math.round(volume * 100) + '%</b></label>' +
+      '<div class="sec">精选电台</div>' +
+      '<div class="stations">' + STATIONS.map(s => {
+        const sel = s.id === stationId;
+        const live = sel && (playing || status === "buffering");
+        return '<button class="stn' + (sel ? " sel" : "") + (live ? " live" : "") + '" data-station="' + s.id + '">' +
+          '<span class="ic">' + (live ? EQ : '<svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>') + '</span>' +
+          '<span class="tx"><b>' + esc(s.name) + '</b><small>' + esc(s.mood) + '</small><small class="sc">适配场景：' + esc(s.scene) + '</small><i>' + esc(s.credit) + '</i></span>' +
+          (sel ? '<span class="tick">当前</span>' : '') + '</button>';
+      }).join("") + '</div>' +
+      '<div class="sec">画面</div>' +
+      '<label class="sw"><span><b>动态立绘与场景循环</b><small>让背景与角色带上细微的动态' + (reduced() ? "（系统已开启「减少动态效果」，暂不播放）" : "") + '</small></span><input type="checkbox" data-idle-toggle' + (idleEnabled() ? " checked" : "") + '><i></i></label>' +
+      '<p class="credit">网络电台来自 SomaFM 等开源 / 免费网络电台，需要联网；内置音轨离线也能播放。</p>' +
+    '</div>';
+  }
+
+  function init(){ mountUI(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+
+  window.BGM = {
+    STATIONS, play, pause, toggle, selectStation, setVolume, setIdle,
+    open: openDrawer, close: closeDrawer,
+    idleEnabled, reducedMotion: reduced,
+    idleActive(){ return idleEnabled() && !reduced(); },
+    get state(){ return { stationId, playingId, status, volume, synth: Synth.isRunning(), audioSrc: audio ? audio.getAttribute("src") : null, mse: mseMode, audioPaused: audio ? audio.paused : null }; },
+    onChange(f){ listeners.push(f); }
+  };
+  window.addEventListener("idleloops:change", () => {});
+})();
+
+</script>
+<script>
 /* js/player.js */
 /* 三轨演出播放器：SCENE / ACTION / SAY / CHOICE / CHECK / EFFECT / JUMP / END
    支持 自动、快进、剧情回看；选项可带判定、条件与把柄选择。 */
@@ -1562,14 +2086,213 @@ window.__FALLBACK_DATA__ = {
   function localStorageGet(k){ try { return localStorage.getItem(k); } catch (e) { return null; } }
   function localStorageSet(k, v){ try { localStorage.setItem(k, v); } catch (e) {} }
 
+
+  /* ---------- 动态循环（渐进增强） ----------
+     场景：media/bg_<sceneKey>.mp4 叠在静态 WebP 背景上，就绪后淡入；出错则静默移除，保留静态图。
+     角色：media/char_<charKey>.webp（带透明通道的动画 WebP），预加载成功后在原位叠上并淡入。
+     media/ 不存在（离线单文件）或文件缺失时，始终显示内嵌静态 WebP。 */
+  const MEDIA_BASE = (typeof window.__MEDIA_BASE__ === "string" ? window.__MEDIA_BASE__ : "media/");
+  const Idle = {
+    manifest: undefined, // undefined 未探测, null 无清单, object 清单
+    manifestP: null,
+    chars: {},   // url -> "loading" | "loaded" | "missing"
+    charWait: {},
+    bgs: {}      // url -> "ok" | "missing"
+  };
+  function idleOn(){
+    if (window.BGM && BGM.idleActive) return BGM.idleActive();
+    try { return localStorageGet("chaebol_idle_loops") !== "0" && !matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return true; }
+  }
+  function loadManifest(){
+    if (Idle.manifestP) return Idle.manifestP;
+    Idle.manifestP = new Promise(res => {
+      if (location.protocol === "file:" || typeof fetch !== "function") { Idle.manifest = null; return res(null); }
+      fetch(MEDIA_BASE + "idle_manifest.json", { cache: "no-cache" }).then(r => {
+        if (!r.ok) throw new Error("no manifest");
+        return r.json();
+      }).then(m => {
+        Idle.manifest = m && typeof m === "object" ? m : null;
+        if (Idle.manifest && typeof Idle.manifest.base === "string") Idle.base = Idle.manifest.base;
+        res(Idle.manifest);
+      }).catch(() => { Idle.manifest = null; res(null); });
+    });
+    return Idle.manifestP;
+  }
+  // 在清单中查找某个键对应的文件；undefined 表示清单未提及（允许直接探测），null 表示清单明确没有
+  function manifestLookup(kind, keys){
+    const m = Idle.manifest; if (!m) return undefined;
+    const bags = kind === "bg" ? [m.bg, m.bgs, m.scenes, m.backgrounds] : [m.char, m.chars, m.characters, m.portraits];
+    for (const bag of bags) {
+      if (!bag) continue;
+      for (const k of keys) {
+        let v;
+        if (Array.isArray(bag)) { const e = bag.find(x => x && (x.key === k || x.id === k || x.name === k)); if (e) v = e.file || e.path || e.src || null; }
+        else if (typeof bag === "object" && k in bag) v = bag[k];
+        if (v === undefined) continue;
+        if (!v || v === false) return null;
+        if (typeof v === "object") { if (v.ok === false || v.status === "missing" || v.status === "failed") return null; v = v.file || v.path || v.src; if (!v) return null; }
+        return String(v);
+      }
+    }
+    if (Array.isArray(m.files)) {
+      for (const k of keys) { const hit = m.files.find(f => typeof f === "string" && f.replace(/^.*\//, "").replace(/\.[a-z0-9]+$/i, "") === k); if (hit) return hit; }
+    }
+    for (const k of keys) if (typeof m[k] === "string") return m[k];
+    if (bags.some(b => b)) return null;
+    return undefined;
+  }
+  function mediaUrl(f){
+    if (/^(https?:)?\/\//.test(f) || f.startsWith("data:") || f.startsWith("/")) return f;
+    const base = Idle.base || MEDIA_BASE;
+    return f.startsWith(base) || f.startsWith("media/") ? f : base + f;
+  }
+  function bgCandidates(key){
+    const rk = A.resolved ? A.resolved(key) : key;
+    const out = [];
+    [rk, key].forEach(k => {
+      if (!k) return;
+      const a = /^bg_/.test(k) ? MEDIA_BASE + k + ".mp4" : MEDIA_BASE + "bg_" + k + ".mp4";
+      [a].forEach(u => { if (!out.includes(u)) out.push(u); });
+    });
+    return out;
+  }
+  function charCandidates(key){
+    const rk = A.resolved ? A.resolved(key) : key;
+    const out = [];
+    [rk, key].forEach(k => {
+      if (!k) return;
+      const bare = k.replace(/^npc_/, "");
+      [MEDIA_BASE + "char_" + bare + ".webp", MEDIA_BASE + "char_" + k + ".webp"].forEach(u => { if (!out.includes(u)) out.push(u); });
+    });
+    return out;
+  }
+  function resolveMedia(kind, key){
+    return loadManifest().then(() => {
+      const rk = A.resolved ? A.resolved(key) : key;
+      const bare = String(rk || "").replace(/^npc_/, "");
+      const keys = kind === "bg" ? [rk, key, "bg_" + rk, String(rk).replace(/^bg_/, "")] : [rk, key, bare, "char_" + bare];
+      const hit = manifestLookup(kind, keys.filter(Boolean));
+      if (hit === null) return [];
+      if (typeof hit === "string") return [mediaUrl(hit)];
+      return kind === "bg" ? bgCandidates(key) : charCandidates(key);
+    });
+  }
+
+  function dropVideo(v){
+    if (!v) return;
+    try { v.pause(); } catch (e) {}
+    try { v.removeAttribute("src"); v.load(); } catch (e) {}
+    v.remove();
+  }
+  function attachBgVideo(nb, key){
+    if (!idleOn() || !key) return;
+    resolveMedia("bg", key).then(cands => {
+      cands = cands.filter(u => Idle.bgs[u] !== "missing");
+      if (!cands.length || !nb.isConnected || !idleOn()) return;
+      tryBg(nb, cands, 0);
+    });
+  }
+  function tryBg(nb, cands, i){
+    if (i >= cands.length || !nb.isConnected) return;
+    const url = cands[i];
+    const v = document.createElement("video");
+    v.className = "bg-video";
+    v.muted = true; v.defaultMuted = true; v.loop = true; v.autoplay = true; v.playsInline = true;
+    v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("webkit-playsinline", "");
+    v.preload = "auto"; v.disablePictureInPicture = true; v.tabIndex = -1;
+    v.setAttribute("aria-hidden", "true");
+    let settled = false;
+    const fail = () => {
+      if (settled) return;
+      settled = true;
+      Idle.bgs[url] = "missing";
+      dropVideo(v);
+      tryBg(nb, cands, i + 1);
+    };
+    const show = () => {
+      if (settled || !v.isConnected) return;
+      if (!idleOn()) { settled = true; dropVideo(v); return; }
+      settled = true; Idle.bgs[url] = "ok";
+      requestAnimationFrame(() => v.classList.add("on"));
+    };
+    v.addEventListener("playing", show);
+    v.addEventListener("canplay", () => { if (v.paused) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } });
+    v.addEventListener("error", fail);
+    v.src = url;
+    nb.appendChild(v);
+    const p = v.play(); if (p && p.catch) p.catch(err => { if (err && err.name === "NotSupportedError") fail(); });
+  }
+  function clearBgVideos(bgEl){ if (bgEl) bgEl.querySelectorAll("video.bg-video").forEach(dropVideo); }
+
+  function probeChar(url){
+    if (Idle.chars[url] === "loaded") return Promise.resolve(url);
+    if (Idle.chars[url] === "missing") return Promise.resolve(null);
+    if (Idle.charWait[url]) return Idle.charWait[url];
+    Idle.chars[url] = "loading";
+    Idle.charWait[url] = new Promise(res => {
+      const im = new Image();
+      im.onload = () => { Idle.chars[url] = im.naturalWidth ? "loaded" : "missing"; res(Idle.chars[url] === "loaded" ? url : null); };
+      im.onerror = () => { Idle.chars[url] = "missing"; res(null); };
+      im.src = url;
+    });
+    return Idle.charWait[url];
+  }
+  function removeIdleImg(el){
+    if (!el) return;
+    el.querySelectorAll("img.spr-idle").forEach(im => im.remove());
+    el.classList.remove("has-idle");
+    if (el.dataset.staticBg) el.style.backgroundImage = el.dataset.staticBg;
+  }
+  function attachCharIdle(el, key){
+    if (!el || !key || !idleOn()) return;
+    if (el.dataset.idleKey === key && (el.querySelector("img.spr-idle") || el.dataset.idlePending === "1")) return;
+    el.dataset.idleKey = key;
+    el.dataset.idlePending = "1";
+    resolveMedia("char", key).then(async cands => {
+      let url = null;
+      for (const u of cands) { url = await probeChar(u); if (url) break; }
+      if (el.dataset.idleKey === key) delete el.dataset.idlePending;
+      if (!url || !el.isConnected || el.dataset.exiting || el.dataset.idleKey !== key || !idleOn()) return;
+      if (el.querySelector("img.spr-idle")) return;
+      const im = document.createElement("img");
+      im.className = "spr-idle"; im.alt = ""; im.draggable = false; im.setAttribute("aria-hidden", "true");
+      im.addEventListener("error", () => { Idle.chars[url] = "missing"; im.remove(); if (el.dataset.staticBg) el.style.backgroundImage = el.dataset.staticBg; });
+      im.src = url;
+      el.appendChild(im);
+      const ready = im.decode ? im.decode().catch(() => {}) : Promise.resolve();
+      ready.then(() => {
+        if (!im.isConnected || !idleOn()) { if (!idleOn()) im.remove(); return; }
+        requestAnimationFrame(() => {
+          im.classList.add("on");
+          // 动画图淡入后隐藏底下的静态图，避免透明区域透出重影
+          setTimeout(() => { if (im.isConnected && im.classList.contains("on")) { el.dataset.staticBg = el.dataset.staticBg || el.style.backgroundImage; el.style.backgroundImage = "none"; } }, 380);
+        });
+      });
+    });
+  }
+  function refreshIdle(){
+    if (!G) return;
+    if (!idleOn()) {
+      G.querySelectorAll(".bg").forEach(clearBgVideos);
+      G.querySelectorAll(".spr").forEach(removeIdleImg);
+      return;
+    }
+    const cur = $(".bg", G);
+    if (cur && cur.dataset.key && !cur.querySelector("video.bg-video")) attachBgVideo(cur, cur.dataset.key);
+    G.querySelectorAll(".spr:not(.exit)").forEach(s => { if (s.dataset.art) attachCharIdle(s, s.dataset.art); });
+  }
+  window.addEventListener("idleloops:change", refreshIdle);
+  try { matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", refreshIdle); } catch (e) {}
+
   function bg(key, label){
     const cur = $(".bg", G);
     if (cur && cur.dataset.key === key) return;
     const nb = document.createElement("div");
     nb.className = "bg swap"; nb.dataset.key = key;
     nb.style.backgroundImage = A.css(key);
-    if (cur) { cur.after(nb); setTimeout(() => cur.remove(), 850); }
+    if (cur) { cur.after(nb); setTimeout(() => { clearBgVideos(cur); cur.remove(); }, 850); }
     else $(".vignette", G).before(nb);
+    attachBgVideo(nb, key);
   }
   function sprites(){ return $(".sprites", G); }
   function fadeOutSprite(el){
@@ -1599,11 +2322,16 @@ window.__FALLBACK_DATA__ = {
     if (!el) {
       el = document.createElement("div");
       el.className = "spr"; el.dataset.who = who;
-      el.style.backgroundImage = A.css(spriteKey(st, who));
+      el.dataset.art = spriteKey(st, who);
+      el.style.backgroundImage = A.css(el.dataset.art);
       sp.appendChild(el);
+      attachCharIdle(el, el.dataset.art);
     } else if (el.dataset.exiting) {
       delete el.dataset.exiting;
       clearTimeout(el._exitTimer);
+      attachCharIdle(el, el.dataset.art || spriteKey(st, who));
+    } else {
+      attachCharIdle(el, el.dataset.art || spriteKey(st, who));
     }
     el.style.zIndex = "2";
     el.classList.remove("left", "right", "center", "enter", "fade", "shake", "exit", "dim");
@@ -1843,7 +2571,7 @@ window.__FALLBACK_DATA__ = {
   function pauseAuto(){ if (P) { clearTimeout(P.timer); } }
   function resumeAuto(){ if (P && P.waiting && (P.auto || P.skip)) schedule(800); }
 
-  window.Player = { mount, play, stop, findScript, normScript, onClick, bg, isPlaying, reviewList, pauseAuto, resumeAuto, clearLayers, deltaHtml, showResult };
+  window.Player = { mount, play, stop, refreshIdle, _idle: Idle, findScript, normScript, onClick, bg, isPlaying, reviewList, pauseAuto, resumeAuto, clearLayers, deltaHtml, showResult };
 })();
 
 </script>
